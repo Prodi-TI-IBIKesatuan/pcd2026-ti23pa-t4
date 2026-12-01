@@ -4,7 +4,7 @@ Proyek kelompok **Pengolahan Citra Digital 2026** · kelas `ti23pa` · topik **T
 
 [![Cek proyek](https://github.com/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/actions/workflows/cek-proyek.yml/badge.svg)](https://github.com/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/actions/workflows/cek-proyek.yml)
 
-**Lingkup kelompok kami:** [isi: satu kalimat, mis. "struk minimarket"]
+**Lingkup kelompok kami:** Menggunakan struk minimarket
 
 Meluruskan dan membersihkan foto struk, lalu membaca teks dan mengambil isian penting. Anggota dan perannya ada di [ANGGOTA.yml](ANGGOTA.yml); cara kerja kelompok ada di [PANDUAN.md](PANDUAN.md).
 
@@ -19,9 +19,9 @@ Meluruskan dan membersihkan foto struk, lalu membaca teks dan mengambil isian pe
 
 ## Dataset (Tahap 1)
 
-- Jumlah citra: [isi, minimal 200]
-- Foto sendiri: [isi, minimal 60, 15 per anggota]
-- Sumber data tambahan dan lisensinya: [isi, atau tulis "tidak ada"]
+- Jumlah citra: 265
+- Foto sendiri: 64 [Adrian 15, daffa 18, dicky 15, febri 16,]
+- Sumber data tambahan dan lisensinya: dataset dari hugging face diunduh melalui link: "https://huggingface.co/datasets/naver-clova-ix/cord-v1" license by: "Creative Commons Attribution 4.0 International"
 - Langkah preprocessing: [isi, ringkas dan berurutan]
 
 Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.md). Contoh sebelum–sesudah ada di [outputs/figures/](outputs/figures/).
