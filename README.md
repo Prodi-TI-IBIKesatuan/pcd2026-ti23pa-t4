@@ -22,7 +22,7 @@ Meluruskan dan membersihkan foto struk, lalu membaca teks dan mengambil isian pe
 - Jumlah citra: 265
 - Foto sendiri: 64 [Adrian 15, daffa 18, dicky 15, febri 16,]
 - Sumber data tambahan dan lisensinya: dataset dari hugging face diunduh melalui link: "https://huggingface.co/datasets/naver-clova-ix/cord-v1" license by: "Creative Commons Attribution 4.0 International"
-- Langkah preprocessing: [isi, ringkas dan berurutan]
+- Langkah preprocessing: crop area dokumen; koreksi perspektif; deskew; grayscale + binarisasi.
 
 Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.md). Contoh sebelum–sesudah ada di [outputs/figures/](outputs/figures/).
 
