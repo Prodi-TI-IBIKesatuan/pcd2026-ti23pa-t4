@@ -10,6 +10,7 @@ Dataset lengkap **tidak** disimpan di repo ini. Repo hanya berisi `sample/` (≤
 - Sumber data tambahan dan lisensinya: [Hugging Face datasets by naver-clova-ix/cord-v1, "https://huggingface.co/datasets/naver-clova-ix/cord-v1"]
 - Jumlah baris anotasi: 265
 - Cara pengambilan foto (perangkat, waktu, lokasi umum): Diambil menggunakan kamera smartphone
+- 12 Foto gambar sebelum-sesudah di figures
 
 ## Anotasi
 
