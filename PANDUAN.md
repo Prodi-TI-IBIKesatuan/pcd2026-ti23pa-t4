@@ -76,3 +76,14 @@ Teks `[isi…]` di README menandai bagian yang belum diisi; **cek** menganggap b
 ## Kendala
 
 Buka issue di repo ini dan sebut anggota terkait dengan `@username`. Masalah teknis lab (Colab, izin organisasi, cek yang keliru): buka issue **Kendala Lab** di repo [`Prodi-TI-IBIKesatuan/kelas-pcd-2026`](https://github.com/Prodi-TI-IBIKesatuan/kelas-pcd-2026/issues/new/choose).
+
+
+Bagi yang menggunakan VSCode untuk menjalankan notebooks/02_metode_klasik.ipynb, dan mendapatkan error:
+```
+TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information. 
+```
+Install di **Windows PowerShell**:
+```
+winget install -e --id UB-Mannheim.TesseractOCR
+```
+Lalu keluar dan masuk lagi untuk refresh, jalankan kembali sel-**01b**
