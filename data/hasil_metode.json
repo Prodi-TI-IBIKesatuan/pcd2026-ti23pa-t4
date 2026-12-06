@@ -1,17 +1,17 @@
 {
-  "Otsu + Tesseract": {
+  "Homografi + Tesseract": {
     "jenis": "klasik",
     "metrik": {
-      "CER": 1.67291630539149,
-      "Akurasi isian": 0.175,
+      "CER": 1.6651335609400366,
+      "Akurasi isian": 0.225,
       "jumlah": 20
     }
   },
-  "Sauvola + Tesseract": {
+  "Deskew + Tesseract": {
     "jenis": "klasik",
     "metrik": {
-      "CER": 2.694105646870387,
-      "Akurasi isian": 0.225,
+      "CER": 1.8085347389530113,
+      "Akurasi isian": 0.425,
       "jumlah": 20
     }
   }
