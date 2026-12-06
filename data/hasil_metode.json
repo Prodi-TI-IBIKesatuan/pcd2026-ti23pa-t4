@@ -1,0 +1,18 @@
+{
+  "Otsu + Tesseract": {
+    "jenis": "klasik",
+    "metrik": {
+      "CER": 1.67291630539149,
+      "Akurasi isian": 0.175,
+      "jumlah": 20
+    }
+  },
+  "Sauvola + Tesseract": {
+    "jenis": "klasik",
+    "metrik": {
+      "CER": 2.694105646870387,
+      "Akurasi isian": 0.225,
+      "jumlah": 20
+    }
+  }
+}
