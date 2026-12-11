@@ -14,8 +14,8 @@ Meluruskan dan membersihkan foto struk, lalu membaca teks dan mengambil isian pe
 | --- | --- | --- | --- |
 | `01_dataset_preprocessing.ipynb` | 1 | Statistik dataset, cek anotasi, preprocessing, gambar sebelum–sesudah | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/01_dataset_preprocessing.ipynb) |
 | `02_metode_klasik.ipynb` | 2 | 2 metode klasik dan metriknya | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/02_metode_klasik.ipynb) |
-| `03_metode_modern.ipynb` | 2 | Inferensi model pralatih dan metriknya | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/03_metode_modern.ipynb) |
-| `04_evaluasi.ipynb` | 2 | Tabel perbandingan, uji ablasi, kasus gagal | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/04_evaluasi.ipynb) |
+| `03_metode_modern.ipynb` | 3 | Inferensi model pralatih dan metriknya | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/03_metode_modern.ipynb) |
+| `04_evaluasi.ipynb` | 4 | Tabel perbandingan, uji ablasi, kasus gagal | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/04_evaluasi.ipynb) |
 
 ## Dataset (Tahap 1)
 
