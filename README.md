@@ -14,8 +14,8 @@ Meluruskan dan membersihkan foto struk, lalu membaca teks dan mengambil isian pe
 | --- | --- | --- | --- |
 | `01_dataset_preprocessing.ipynb` | 1 | Statistik dataset, cek anotasi, preprocessing, gambar sebelum–sesudah | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/01_dataset_preprocessing.ipynb) |
 | `02_metode_klasik.ipynb` | 2 | 2 metode klasik dan metriknya | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/02_metode_klasik.ipynb) |
-| `03_metode_modern.ipynb` | 2 | Inferensi model pralatih dan metriknya | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/03_metode_modern.ipynb) |
-| `04_evaluasi.ipynb` | 2 | Tabel perbandingan, uji ablasi, kasus gagal | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/04_evaluasi.ipynb) |
+| `03_metode_modern.ipynb` | 3 | Inferensi model pralatih dan metriknya | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/03_metode_modern.ipynb) |
+| `04_evaluasi.ipynb` | 4 | Tabel perbandingan, uji ablasi, kasus gagal | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Prodi-TI-IBIKesatuan/pcd2026-ti23pa-t4/blob/main/notebooks/04_evaluasi.ipynb) |
 
 ## Dataset (Tahap 1)
 
@@ -30,8 +30,8 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 
 | Metode | Jenis | CER | Akurasi isian |
 | --- | --- | --- | --- |
-| [isi: nama metode klasik 1] | klasik | [isi] | [isi] |
-| [isi: nama metode klasik 2] | klasik | [isi] | [isi] |
+| Homografi + Tesseract | klasik | 9.007951017180527 | 0.035849056603773584 |
+| Deskew + Tesseract | klasik | 8.475729973838462 | 0.045283018867924525 |
 | [isi: nama model] | modern | [isi] | [isi] |
 
 - **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
