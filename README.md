@@ -30,8 +30,8 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 
 | Metode | Jenis | CER | Akurasi isian |
 | --- | --- | --- | --- |
-| Homografi + Tesseract | klasik | 1.6651335609400366 | 0.225 |
-| Deskew + Tesseract | klasik | 1.8085347389530113 | 0.425 |
+| Homografi + Tesseract | klasik | 9.007951017180527 | 0.035849056603773584 |
+| Deskew + Tesseract | klasik | 8.475729973838462 | 0.045283018867924525 |
 | [isi: nama model] | modern | [isi] | [isi] |
 
 - **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
