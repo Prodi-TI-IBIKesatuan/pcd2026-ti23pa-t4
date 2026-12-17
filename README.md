@@ -50,5 +50,9 @@ Tuliskan setiap kode, model, dataset, atau bantuan AI yang dipakai beserta sumbe
 
 | Yang dipakai | Sumber | Dipakai untuk |
 | --- | --- | --- |
-| [isi] | [isi] | [isi] |
+| Homografi | OpenCV (https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) | Koreksi perspektif dokumen pada metode klasik 1 |
+| Deskew | OpenCV (https://docs.opencv.org/4.x/) | Koreksi kemiringan teks pada metode klasik 2 |
+| OpenCV | https://github.com/opencv/opencv (lisensi Apache-2.0, versi 4.5 ke atas) | Pengolahan citra digital dan preprocessing |
+| Tesseract OCR (`ind`, `eng`) | https://github.com/tesseract-ocr/tesseract (lisensi Apache-2.0) | Pengenalan teks pada metode klasik di `notebooks/02_metode_klasik.ipynb` |
+| Pytesseract | https://github.com/madmaze/pytesseract (lisensi Apache-2.0) | Integrasi Tesseract OCR dengan Python |
 | EasyOCR (`id`, `en`) | JaidedAI (https://github.com/JaidedAI/EasyOCR, lisensi Apache-2.0) | Inferensi OCR metode modern di `notebooks/03_metode_modern.ipynb` |
