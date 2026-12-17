@@ -32,7 +32,7 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 | --- | --- | --- | --- |
 | Homografi + Tesseract | klasik | 9.007951017180527 | 0.035849056603773584 |
 | Deskew + Tesseract | klasik | 8.475729973838462 | 0.045283018867924525 |
-| [isi: nama model] | modern | [isi] | [isi] |
+| EasyOCR | modern | 6.449798890265621 | 0.020754716981132074 |
 
 - **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
 - **Kasus gagal:** [isi: minimal 3 contoh dan penyebabnya, gambar di outputs/figures/]
@@ -51,3 +51,4 @@ Tuliskan setiap kode, model, dataset, atau bantuan AI yang dipakai beserta sumbe
 | Yang dipakai | Sumber | Dipakai untuk |
 | --- | --- | --- |
 | [isi] | [isi] | [isi] |
+| EasyOCR (`id`, `en`) | JaidedAI (https://github.com/JaidedAI/EasyOCR, lisensi Apache-2.0) | Inferensi OCR metode modern di `notebooks/03_metode_modern.ipynb` |
