@@ -32,7 +32,7 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 | --- | --- | --- | --- |
 | Homografi + Tesseract | klasik | 1.448448277181396 | 0.11886792452830189 |
 | Deskew + Tesseract | klasik | 1.3985350119150382 | 0.12830188679245283 |
-| EasyOCR | modern | 0.8875382882065187 | 0.09433962264150944 |
+| EasyOCR | modern | 0.7790517340719205 | 0.018867924528301886 |
 
 - **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
 - **Kasus gagal:** [isi: minimal 3 contoh dan penyebabnya, gambar di outputs/figures/]
