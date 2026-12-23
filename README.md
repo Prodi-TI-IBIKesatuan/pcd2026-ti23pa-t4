@@ -53,7 +53,7 @@ Tuliskan setiap kode, model, dataset, atau bantuan AI yang dipakai beserta sumbe
 | Homografi | OpenCV (https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) | Koreksi perspektif dokumen pada metode klasik 1 |
 | Deskew | OpenCV (https://docs.opencv.org/4.x/) | Koreksi kemiringan teks pada metode klasik 2 |
 | OpenCV | https://github.com/opencv/opencv (lisensi Apache-2.0, versi 4.5 ke atas) | Pengolahan citra digital dan preprocessing |
-| Tesseract OCR (`ind`, `eng`) | https://github.com/tesseract-ocr/tesseract (lisensi Apache-2.0) | Pengenalan teks pada metode klasik di `notebooks/02_metode_klasik.ipynb` |
+| Tesseract OCR (`ind`, `eng`) | https://github.com/tesseract-ocr/tesseract (lisensi Apache-2.0) | Sebagai pembanding dengan EasyOCR pada metode modern |
 | Pytesseract | https://github.com/madmaze/pytesseract (lisensi Apache-2.0) | Integrasi Tesseract OCR dengan Python |
 | EasyOCR (`id`, `en`) | JaidedAI (https://github.com/JaidedAI/EasyOCR, lisensi Apache-2.0) | Inferensi OCR metode modern di `notebooks/03_metode_modern.ipynb` |
 | Dataset SROIE (ICDAR 2019 Competition on Scanned Receipt OCR and Information Extraction) | https://rrc.cvc.uab.es/?ch=13, salinan format FiftyOne di https://huggingface.co/datasets/Voxel51/scanned_receipts | Data uji dan anotasi (nama perusahaan, tanggal, total, teks) untuk evaluasi metode OCR pada notebook evaluasi |
