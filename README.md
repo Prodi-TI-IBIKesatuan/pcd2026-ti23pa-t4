@@ -50,12 +50,12 @@ Tuliskan setiap kode, model, dataset, atau bantuan AI yang dipakai beserta sumbe
 
 | Yang dipakai | Sumber | Dipakai untuk |
 | --- | --- | --- |
-| Homografi | OpenCV (https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html) | Koreksi perspektif dokumen pada metode klasik 1 |
-| Deskew | OpenCV (https://docs.opencv.org/4.x/) | Koreksi kemiringan teks pada metode klasik 2 |
+| Morfologi + Multi-Template Matching (NCC) | [OpenCV - Morphological Transformations](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html), [OpenCV - Template Matching](https://docs.opencv.org/4.x/de/da9/tutorial_template_matching.html) | Perbaikan bentuk karakter melalui operasi morfologi dan pengenalan karakter berdasarkan Normalized Cross-Correlation pada metode klasik 1 |
+| Chamfer Matching (Distance Transform) | [Borgefors (1988) - Hierarchical Chamfer Matching](https://doi.org/10.1109/34.9107), [OpenCV - Distance Transform](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html) | Pengenalan karakter berdasarkan perhitungan jarak antara karakter dan template pada metode klasik 2 |
 | OpenCV | https://github.com/opencv/opencv (lisensi Apache-2.0, versi 4.5 ke atas) | Pengolahan citra digital dan preprocessing |
 | Tesseract OCR (`ind`, `eng`) | https://github.com/tesseract-ocr/tesseract (lisensi Apache-2.0) | Sebagai pembanding dengan EasyOCR pada metode modern |
 | Pytesseract | https://github.com/madmaze/pytesseract (lisensi Apache-2.0) | Integrasi Tesseract OCR dengan Python |
 | EasyOCR (`id`, `en`) | JaidedAI (https://github.com/JaidedAI/EasyOCR, lisensi Apache-2.0) | Inferensi OCR metode modern di `notebooks/03_metode_modern.ipynb` |
 | Dataset SROIE (ICDAR 2019 Competition on Scanned Receipt OCR and Information Extraction) | https://rrc.cvc.uab.es/?ch=13, salinan format FiftyOne di https://huggingface.co/datasets/Voxel51/scanned_receipts | Data uji dan anotasi (nama perusahaan, tanggal, total, teks) untuk evaluasi metode OCR pada notebook evaluasi |
-| Struk belanja milik kelompok (Daffa, Dicky, Adrian, Febri) | Foto dan anotasi manual oleh anggota kelompok | Data tambahan berkonteks Indonesia yang digabung dengan SROIE|
+| Struk belanja milik kelompok (Daffa, Dicky, Adrian, Febri) | Foto dan anotasi manual oleh anggota kelompok | Data tambahan berkonteks Indonesia yang digabung dengan SROIE |
 | Claude (Anthropic) | https://claude.ai | Bantuan menulis skrip Python untuk mengubah anotasi SROIE ke format CSV kelompok dan menggabungkannya dengan anotasi sendiri |
