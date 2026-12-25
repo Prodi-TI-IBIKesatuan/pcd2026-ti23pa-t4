@@ -34,10 +34,9 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 | Chamfer Matching (Distance Transform) | klasik | 0.9352276634287123 | 0.06322580645161291 |
 | EasyOCR | modern | 0.4139066323081543 | 0.5148387096774194 |
 
-- **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
-- **Kasus gagal:** [isi: minimal 3 contoh dan penyebabnya, gambar di outputs/figures/]
-- **Kesimpulan:** [isi: metode mana yang terbaik untuk lingkup kami dan mengapa]
-
+- **Uji ablasi:**: Ukuran blok adaptiveThreshold (block_size = 15, 31, 51) pada praproses EasyOCR (775 citra) berpengaruh sangat kecil terhadap metrik: CER tetap di kisaran 0,4148–0,4156 (terbaik di 31: 0,4148) dan akurasi isian di 0,5265–0,5277 (tertinggi di 15: 0,5277), dengan selisih antar-nilai ≤ 0,13%.
+- **Kasus gagal:**: Kasus gagal: dari 775 citra (CER rata-rata 0,4156 dan akurasi isian 0,5277; gambar tersimpan di outputs/figures/gagal_<nama>.png), 3 contoh terburuk adalah Daffa-10.jpg (CER 5,11; akurasi isian 0,0; total 274.0, tanggal kosong), Febri-15.jpg (CER 4,76; akurasi isian 0,5; tanggal 2026-11-04, total kosong), dan Struk-Adrian-1.jpg (CER 4,07; akurasi isian 0,0; tanggal dan total kosong), yang umumnya dipicu oleh teks OCR yang sangat rusak/berlebih (CER > 400%), resolusi rendah atau efek adaptiveThreshold yang memutus karakter, serta kegagalan parser menangkap tanggal maupun total.
+- **Kesimpulan:**: Kesimpulan: EasyOCR + binarisasi adaptif (metode_terbaik) dengan parser heuristik adalah pilihan terbaik untuk lingkup digitalisasi struk dan nota belanja ini, karena jauh lebih adaptif terhadap variasi font, rotasi, serta noise OCR pada label/mata uang (seperti Tota], Subsotal, CHF, dan prefix S) dibandingkan Tesseract (yang di evaluasi sebelumnya mencatat akurasi isian 0.0 pada contoh terburuk). Untuk konfigurasi praproses, block_size = 31 paling seimbang jika memprioritaskan CER terendah (0,4148), sedangkan block_size = 15 sedikit unggul untuk akurasi isian (0,5277); namun karena selisihnya sangat tipis (≤ 0,13%) dan kegagalan terbesar masih berakar pada resolusi rendah/tata letak terfragmentasi
 ## Demo
 
 - Aplikasi: https://huggingface.co/spaces/Dafwan/pcd2026-ti23pa-t4
