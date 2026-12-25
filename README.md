@@ -40,7 +40,14 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 
 ## Demo
 
-Aplikasi: [isi: tautan https://huggingface.co/spaces/...]
+- Aplikasi: https://huggingface.co/spaces/Dafwan/pcd2026-ti23pa-t4
+- Alternatif lewat Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1lqH4mpFfL2kCa7alyXJeoG3qlD6wss_6)
+
+Cara memakai Colab:
+
+1. Klik tombol **Open in Colab**.
+2. Pilih **Runtime → Run all**.
+3. Buka link `gradio.live` yang muncul.
 
 Unggah foto struk, tampilkan dokumen yang sudah diluruskan, teks, tanggal, dan total. Kode aplikasi ada di [app/](app/).
 
