@@ -32,7 +32,7 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 | --- | --- | --- | --- |
 | Morfologi + Multi-Template Matching (NCC) | klasik | 0.9406640395587693 | 0.056129032258064517 |
 | Chamfer Matching (Distance Transform) | klasik | 0.9352276634287123 | 0.06322580645161291 |
-| EasyOCR | modern | 0.4139066323081543 | 0.4019354838709677 |
+| EasyOCR | modern | 0.4139066323081543 | 0.5148387096774194 |
 
 - **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
 - **Kasus gagal:** [isi: minimal 3 contoh dan penyebabnya, gambar di outputs/figures/]
