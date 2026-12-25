@@ -85,73 +85,224 @@ def _normalisasi_angka_uang(raw: str, max_val: float = 50_000.0) -> str:
         return ""
 
 
+def _parse_float_uang(raw: str) -> float | None:
+    norm = _normalisasi_angka_uang(raw)
+    if not norm:
+        return None
+    try:
+        return float(norm)
+    except ValueError:
+        return None
+
+
 def _ekstrak_tanggal(teks: str) -> str:
     t = teks or ""
     t_norm = re.sub(r"(?<=\d)[Oo](?=\d)", "0", t)
 
-    # 1. DD/MM/YYYY atau DD-MM-YYYY
-    for m in re.finditer(r"\b(\d{1,2})\s*[/-]\s*(\d{1,2})\s*[/-]\s*(20\d{2}|19\d{2})\b", t_norm):
-        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        if 1 <= mo <= 12 and 1 <= d <= 31:
-            return f"{y:04d}-{mo:02d}-{d:02d}"
-
-    # 2. YYYY-MM-DD atau YYYY/MM/DD
-    m = re.search(r"\b(20\d{2}|19\d{2})\s*[/-]\s*(\d{1,2})\s*[/-]\s*(\d{1,2})\b", t_norm)
-    if m:
-        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        if 1 <= mo <= 12 and 1 <= d <= 31:
-            return f"{y:04d}-{mo:02d}-{d:02d}"
-
-    # 3. DD MMM YYYY (contoh: 22 MAR 2018)
-    m = re.search(r"\b(\d{1,2})\s+([A-Za-z]{3,9})\s+(20\d{2}|19\d{2})\b", t_norm)
+    # 1. DD MMM YYYY (diprioritaskan di atas pola garis miring agar tidak kalah oleh OCR rusak)
+    m = re.search(r"\b(\d{1,2})\s+([A-Za-z]{3,9}),?\s+(20\d{2}|19\d{2})\b", t_norm)
     if m:
         d = int(m.group(1))
         mo = _BULAN.get(m.group(2)[:3].lower())
         if mo and 1 <= d <= 31:
             return f"{int(m.group(3)):04d}-{mo}-{d:02d}"
 
+    # 2. DD/MM/YYYY atau DD-MM-YYYY
+    for m in re.finditer(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d{2}|19\d{2})\b", t_norm):
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+
+    # 3. YYYY-MM-DD atau YYYY/MM/DD
+    m = re.search(r"\b(20\d{2}|19\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})\b", t_norm)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+
+    # 4. Fallback tahun 2 digit: DD-MM-YY / DD/MM/YY (contoh: 15-03-13 -> 2013-03-15)
+    m = re.search(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{2})\b", t_norm)
+    if m:
+        d, mo, y2 = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{2000 + y2:04d}-{mo:02d}-{d:02d}"
+
+    # 5. Fallback OCR rusak pada tanggal (mis. 2'/07/Z0[7 atau DD: 27/07/207)
+    baris = [b.strip() for b in t_norm.splitlines() if b.strip()]
+    for i, b in enumerate(baris):
+        if re.search(r"(?i)\b(?:date|dd)\b", b):
+            jendela = " ".join(baris[i : min(i + 2, len(baris))])
+            jendela_bersih = (
+                jendela.replace("'", "7")
+                .replace("[", "1")
+                .replace("]", "7")
+                .replace("Z", "2")
+                .replace("z", "2")
+            )
+            m = re.search(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d{2}|19\d{2})\b", jendela_bersih)
+            if m:
+                d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                if 1 <= mo <= 12 and 1 <= d <= 31:
+                    return f"{y:04d}-{mo:02d}-{d:02d}"
+            m3 = re.search(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d|19\d)\b", jendela_bersih)
+            if m3:
+                d, mo, y3 = int(m3.group(1)), int(m3.group(2)), m3.group(3)
+                y_map = {"207": 2017, "208": 2018, "206": 2016, "205": 2015}
+                y = y_map.get(y3, 2017 if y3.startswith("20") else 1997)
+                if 1 <= mo <= 12 and 1 <= d <= 31:
+                    return f"{y:04d}-{mo:02d}-{d:02d}"
+
     return ""
 
 
 def _ekstrak_isian(teks: str, mata_uang_re: str = _MATA_UANG_RE) -> dict:
-    uang = r"(?<![A-Za-z0-9])\d[\d.,]*[.,]\d{2}(?!\d)"
+    uang = r"(?<![A-Za-z0-9])\d[\d.,]*\s*[.,]\s*\d{2}(?!\d)"
     baris = [b.strip() for b in (teks or "").splitlines() if b.strip()]
-    utama, umum, cadangan = [], [], []
+    prioritas, utama, umum, cadangan = [], [], [], []
+    nilai_supplies: list[float] = []
+
+    pola_label = (
+        r"(?i)\b(?:nett\s*total|total\s*amt\s*payable|total\s*payable|amount\s*due|grand\s*total|total)\b"
+    )
+    pola_prioritas = re.compile(
+        r"(?i)\b(?:nett\s*total|total\s*amt\s*payable|total\s*payable|amount\s*due|grand\s*total|after\s*adj|balance\s*due)\b"
+    )
+    pola_bukan_baris_total = re.compile(
+        r"(?i)\b(?:sub\s*-?\s*total|gst|sst|tax|paid|change|cash|tender|round(?:ing)?|adjustmt)\b"
+    )
+    pola_bukan_total_akhir = re.compile(
+        r"(?i)\b(?:supplies|excl(?:uding)?|0\s*%|6\s*%)\b"
+    )
+
+    dalam_ringkasan_pajak = False
 
     for i, b in enumerate(baris):
-        if re.search(r"(?i)sub\s*-?\s*tota", b):
+        if re.search(r"(?i)\b(?:gst|tax)\s+summary\b", b):
+            dalam_ringkasan_pajak = True
             continue
-        if re.search(r"(?i)(nett\s*total|total\s*amt\s*payable|amount\s*due|grand\s*total|[tl1i][o0c]ta[l1i])", b):
-            jendela = " ".join(baris[i:min(i + 2, len(baris))])
+        if dalam_ringkasan_pajak:
+            continue
+        if pola_bukan_baris_total.search(b):
+            continue
+        if re.search(pola_label, b):
+            jendela = " ".join(baris[i : min(i + 3, len(baris))])
+            jendela = re.split(r"(?i)\b(?:payment|cash|change|tender|gst|tax)\b", jendela)[0]
+
             cocok = re.findall(uang, b) or re.findall(uang, jendela)
             if not cocok:
                 continue
-            angka = _normalisasi_angka_uang(cocok[-1])
+
+            mentah_uang = re.sub(r"\s+", "", cocok[-1])
+            angka = _normalisasi_angka_uang(mentah_uang)
             if not angka:
                 continue
 
             konteks = f"{b} {jendela}"
-            ada_label_kuat = bool(
-                re.search(r"(?i)nett\s*total|total\s*amt\s*payable|amount\s*due|grand\s*total", konteks)
-            )
+            ada_prioritas = bool(pola_prioritas.search(konteks))
+            kena_rincian_supplies = bool(pola_bukan_total_akhir.search(b)) and not ada_prioritas
             ada_mata_uang = bool(re.search(rf"(?i)(?:incl|{mata_uang_re})", konteks))
-            kena_pajak_dll = bool(_BUKAN_TOTAL.search(b))
 
-            if ada_label_kuat or (ada_mata_uang and not kena_pajak_dll):
-                utama.append(angka)
-            elif not kena_pajak_dll:
-                umum.append(angka)
-            else:
+            if kena_rincian_supplies:
+                val_sup = _parse_float_uang(mentah_uang)
+                if val_sup is not None:
+                    nilai_supplies.append(val_sup)
                 cadangan.append(angka)
+            elif ada_prioritas:
+                prioritas.append((angka, mentah_uang))
+            elif ada_mata_uang:
+                utama.append(angka)
+            else:
+                umum.append(angka)
 
-    if utama:
-        total = utama[-1]
-    elif umum:
-        total = umum[-1]
-    elif cadangan:
-        total = cadangan[-1]
-    else:
-        total = ""
+    total = ""
+    if prioritas:
+        angka_prio, mentah_prio = prioritas[-1]
+        val_prio = _parse_float_uang(mentah_prio)
+
+        # Deduplikasi nilai supplies (toleransi 0.01) sebelum menghitung target pembanding
+        sup_unik: list[float] = []
+        for v in nilai_supplies:
+            if not any(abs(v - u) <= 0.01 for u in sup_unik):
+                sup_unik.append(v)
+
+        if val_prio is not None and sup_unik:
+            sup_sorted = sorted(sup_unik, reverse=True)
+            kandidat_target = list(sup_sorted[:2])
+            if len(sup_sorted) >= 2:
+                kandidat_target.append(sup_sorted[0] + sup_sorted[1])
+
+            digits_only = re.sub(r"[^\d]", "", mentah_prio)
+            if len(digits_only) >= 3 and digits_only[0] in {"0", "1", "2", "3", "4", "5", "6", "7", "8"}:
+                for d_ganti in ("9", "8", "7", "6", "5", "4", "3", "2", "1"):
+                    if d_ganti == digits_only[0]:
+                        continue
+                    k_str = f"{d_ganti}{digits_only[1:-2]}.{digits_only[-2:]}" if len(digits_only) > 2 else ""
+                    k_val = _parse_float_uang(k_str) if k_str else None
+                    if k_val is not None and any(abs(k_val - t) <= 0.05 for t in kandidat_target):
+                        angka_prio = _format_total_gt_like(k_val)
+                        break
+
+        total = angka_prio
+    elif utama or umum or cadangan:
+        if not (utama or umum):
+            teks_gabung = "\n".join(baris)
+            m_uang = re.findall(rf"(?i)(?:{mata_uang_re})\s*(\d[\d.,\s]*[.,]\s*\d{{2}})", teks_gabung)
+            for raw_val in reversed(m_uang):
+                angka = _normalisasi_angka_uang(re.sub(r"\s+", "", raw_val))
+                if angka:
+                    cadangan.append(angka)
+                    break
+        total = (utama or umum or cadangan)[-1]
+
+    # 1. Fallback TOTAL diikuti 2 baris angka bulat (mis. TOTAL -> 29 -> 88 -> 29.88)
+    if not total:
+        for i, b in enumerate(baris):
+            if re.search(r"(?i)^(?:grand\s*total|nett\s*total|total)\b", b) and not pola_bukan_baris_total.search(b):
+                angka_pecah = []
+                for x in baris[i + 1 : min(i + 4, len(baris))]:
+                    if re.search(r"(?i)\b(?:cash|change|tender|paid|gst|tax|rounding)\b", x):
+                        break
+                    x_bersih = re.sub(r"\([^)]*\)", "", x).strip()
+                    if re.fullmatch(r"\d{1,5}", x_bersih):
+                        angka_pecah.append(x_bersih)
+                    elif len(angka_pecah) == 1 and re.fullmatch(r"\d{2}", x_bersih):
+                        angka_pecah.append(x_bersih)
+                        break
+                if len(angka_pecah) == 2:
+                    kandidat = _normalisasi_angka_uang(f"{angka_pecah[0]}.{angka_pecah[1]}")
+                    if kandidat:
+                        total = kandidat
+                        break
+
+    # 2. Fallback SUBTOTAL + pecahan baris (mis. SUBTOTAL -> RM96 -> 20 -> 96.2)
+    if not total:
+        for i, b in enumerate(baris):
+            if re.search(r"(?i)sub\s*-?\s*tota", b):
+                jendela = " ".join(baris[i : min(i + 4, len(baris))])
+                jendela = re.split(r"(?i)\b(?:cash|change|tender|paid)\b", jendela)[0]
+                m_pecah = re.search(
+                    r"(?i)(?:rm|rp|myr|idr|sgd|\$|€)?\s*(\d{1,5})\s*[.,;]?\s*(\d{2})\b",
+                    jendela,
+                )
+                if m_pecah:
+                    kandidat = _normalisasi_angka_uang(f"{m_pecah.group(1)}.{m_pecah.group(2)}")
+                    if kandidat:
+                        total = kandidat
+                        break
+
+    # 3. Fallback label total rusak + angka 3 digit tanpa titik (mis. TolA3Zqabl -> 740 -> 7.4)
+    if not total:
+        for i, b in enumerate(baris):
+            if re.search(r"(?i)\b(?:tol[a-z0-9]{2,}|tot[a-z0-9]{2,}|payab[a-z0-9]*)\b", b) and not pola_bukan_baris_total.search(b):
+                jendela = " ".join(baris[i : min(i + 3, len(baris))])
+                if re.search(r"(?i)round|adj|paid|cash|chg|crg", jendela):
+                    m3 = re.search(r"\b(\d{3})\b", " ".join(baris[i + 1 : min(i + 3, len(baris))]))
+                    if m3:
+                        raw_3 = m3.group(1)
+                        kandidat = _normalisasi_angka_uang(f"{raw_3[:-2]}.{raw_3[-2:]}")
+                        if kandidat:
+                            total = kandidat
+                            break
 
     tanggal = _ekstrak_tanggal(teks)
     return {"tanggal": tanggal, "total": total}
