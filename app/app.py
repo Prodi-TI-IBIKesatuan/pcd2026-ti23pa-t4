@@ -29,10 +29,10 @@ _BULAN = {
     "jul": "07", "aug": "08", "sep": "09", "oct": "10", "nov": "11", "dec": "12",
 }
 
-_MATA_UANG_RE = r"\b(?:rm|rp|myr|idr|sgd)\b|\$|€"
+_MATA_UANG_RE = r"\b(?:rm|rp|myr|idr|sgd|chf|eur)\b|\$|€"
 
 _BUKAN_TOTAL = re.compile(
-    r"(?i)\b(?:tax|gst|sst|rounding|round|change|cash|paid|tender|sub\s*-?\s*total)\b"
+    r"(?i)\b(?:tax|gst|sst|mwst|rounding|round|change|cash|paid|tender|sub\s*-?\s*total|subsotal)\b"
 )
 
 _READER: easyocr.Reader | None = None
@@ -107,7 +107,7 @@ def _ekstrak_tanggal(teks: str) -> str:
         if mo and 1 <= d <= 31:
             return f"{int(m.group(3)):04d}-{mo}-{d:02d}"
 
-    # 2. DD/MM/YYYY atau DD-MM-YYYY
+    # 2. DD/MM/YYYY atau DD-MM-YYYY atau DD.MM.YYYY
     for m in re.finditer(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d{2}|19\d{2})\b", t_norm):
         d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if 1 <= mo <= 12 and 1 <= d <= 31:
@@ -120,7 +120,7 @@ def _ekstrak_tanggal(teks: str) -> str:
         if 1 <= mo <= 12 and 1 <= d <= 31:
             return f"{y:04d}-{mo:02d}-{d:02d}"
 
-    # 4. Fallback tahun 2 digit: DD-MM-YY / DD/MM/YY (contoh: 15-03-13 -> 2013-03-15)
+    # 4. Fallback tahun 2 digit: DD-MM-YY / DD/MM/YY
     m = re.search(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{2})\b", t_norm)
     if m:
         d, mo, y2 = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -156,19 +156,20 @@ def _ekstrak_tanggal(teks: str) -> str:
 
 
 def _ekstrak_isian(teks: str, mata_uang_re: str = _MATA_UANG_RE) -> dict:
-    uang = r"(?<![A-Za-z0-9])\d[\d.,]*\s*[.,]\s*\d{2}(?!\d)"
+    uang_di_label = r"(?:(?<![A-Za-z0-9])|(?<=\bS))\d[\d.,]*\s*[.,]\s*\d{2}(?!\d)"
     baris = [b.strip() for b in (teks or "").splitlines() if b.strip()]
     prioritas, utama, umum, cadangan = [], [], [], []
     nilai_supplies: list[float] = []
 
     pola_label = (
-        r"(?i)\b(?:nett\s*total|total\s*amt\s*payable|total\s*payable|amount\s*due|grand\s*total|total)\b"
+        r"(?i)\b(?:nett\s*total|total\s*amt\s*payable|total\s*payable|amount\s*due|grand\s*total|"
+        r"(?:nett\s*)?tota[l1i\]|}]?)\b"
     )
     pola_prioritas = re.compile(
         r"(?i)\b(?:nett\s*total|total\s*amt\s*payable|total\s*payable|amount\s*due|grand\s*total|after\s*adj|balance\s*due)\b"
     )
     pola_bukan_baris_total = re.compile(
-        r"(?i)\b(?:sub\s*-?\s*total|gst|sst|tax|paid|change|cash|tender|round(?:ing)?|adjustmt)\b"
+        r"(?i)\b(?:sub\s*-?\s*total|subsotal|gst|sst|mwst|tax|paid|change|cash|tender|round(?:ing)?|adjustmt)\b"
     )
     pola_bukan_total_akhir = re.compile(
         r"(?i)\b(?:supplies|excl(?:uding)?|0\s*%|6\s*%)\b"
@@ -186,9 +187,9 @@ def _ekstrak_isian(teks: str, mata_uang_re: str = _MATA_UANG_RE) -> dict:
             continue
         if re.search(pola_label, b):
             jendela = " ".join(baris[i : min(i + 3, len(baris))])
-            jendela = re.split(r"(?i)\b(?:payment|cash|change|tender|gst|tax)\b", jendela)[0]
+            jendela = re.split(r"(?i)\b(?:payment|cash|change|tender|gst|tax|mwst)\b", jendela)[0]
 
-            cocok = re.findall(uang, b) or re.findall(uang, jendela)
+            cocok = re.findall(uang_di_label, b) or re.findall(uang_di_label, jendela)
             if not cocok:
                 continue
 
@@ -219,7 +220,6 @@ def _ekstrak_isian(teks: str, mata_uang_re: str = _MATA_UANG_RE) -> dict:
         angka_prio, mentah_prio = prioritas[-1]
         val_prio = _parse_float_uang(mentah_prio)
 
-        # Deduplikasi nilai supplies (toleransi 0.01) sebelum menghitung target pembanding
         sup_unik: list[float] = []
         for v in nilai_supplies:
             if not any(abs(v - u) <= 0.01 for u in sup_unik):
