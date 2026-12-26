@@ -5,3 +5,7 @@ matplotlib>=3.8
 scikit-image>=0.22
 pandas>=2.0
 pytesseract>=0.3.10
+
+# Pustaka metode modern
+easyocr>=1.7.1
+torch>=2.0
